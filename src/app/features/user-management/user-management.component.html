@@ -1,0 +1,83 @@
+<div class="user-management-container">
+  <div class="header">
+    <h2>User Management</h2>
+    <button (click)="toggleForm()" class="btn btn-primary">
+      {{ showForm ? 'Cancel' : 'Add New User' }}
+    </button>
+  </div>
+
+  <div *ngIf="showForm" class="form-container">
+    <h3>{{ editingId ? 'Edit' : 'Create' }} User</h3>
+    <form (ngSubmit)="saveUser()">
+      <div class="form-group">
+        <label>Email</label>
+        <input [(ngModel)]="formData.email" name="email" type="email" placeholder="Enter email" required />
+      </div>
+
+      <div class="form-group">
+        <label>First Name</label>
+        <input [(ngModel)]="formData.firstName" name="firstName" type="text" placeholder="Enter first name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Last Name</label>
+        <input [(ngModel)]="formData.lastName" name="lastName" type="text" placeholder="Enter last name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Role</label>
+        <select [(ngModel)]="formData.role" name="role">
+          <option value="user">User</option>
+          <option value="manager">Manager</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="formData.isActive" name="isActive" />
+          Active
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-success">Save User</button>
+    </form>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users$ | async">
+          <td>{{ user.email }}</td>
+          <td>{{ user.firstName }} {{ user.lastName }}</td>
+          <td>
+            <span [ngClass]="'role-' + user.role">{{ user.role }}</span>
+          </td>
+          <td>
+            <span [ngClass]="user.isActive ? 'status-active' : 'status-inactive'">
+              {{ user.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>{{ user.createdAt | date: 'short' }}</td>
+          <td>
+            <button (click)="editUser(user)" class="btn btn-sm btn-info">Edit</button>
+            <button (click)="toggleUserStatus(user)" class="btn btn-sm btn-warning">
+              {{ user.isActive ? 'Deactivate' : 'Activate' }}
+            </button>
+            <button (click)="deleteUser(user.id)" class="btn btn-sm btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="sidenav-layout">
+  <!-- Sidenav -->
+  <aside class="sidenav" [class.open]="isSidenavOpen">
+    <div class="sidenav-header">
+      <div class="logo-area" *ngIf="tenantConfig$ | async as tenant">
+        <img [src]="tenant.logo" [alt]="tenant.name" class="logo">
+        <h2>{{ tenant.logoText }}</h2>
+      </div>
+      <button class="close-btn" (click)="toggleSidenav()" title="Close">×</button>
+    </div>
+
+    <nav class="sidenav-nav">
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-item"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidenav-footer" *ngIf="currentUser$ | async as user">
+      <div class="user-info">
+        <div class="user-avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+        <div>
+          <p class="user-name">{{ user.username }}</p>
+          <p class="user-role">{{ user.role }}</p>
+        </div>
+      </div>
+      <button class="btn-logout" (click)="logout()" title="Logout">🚪</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="top-bar">
+      <button class="toggle-btn" (click)="toggleSidenav()" title="Toggle menu">☰</button>
+      <h1>Multi-Tenant RBAC</h1>
+    </header>
+    <main class="content">
+      <ng-content></ng-content>
+    </main>
+  </div>
+
+  <!-- Overlay -->
+  <div *ngIf="isSidenavOpen" class="overlay" (click)="toggleSidenav()"></div>
+</div>

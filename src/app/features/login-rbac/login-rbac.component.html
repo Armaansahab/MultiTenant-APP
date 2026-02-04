@@ -1,0 +1,84 @@
+<div class="login-container" [style.backgroundColor]="'var(--background-color)'">
+  <div class="login-card">
+    <!-- Tenant Logo -->
+    <div class="logo-section" *ngIf="tenantLogo">
+      <img [src]="tenantLogo" [alt]="tenantName" class="tenant-logo">
+    </div>
+
+    <!-- Tenant Name -->
+    <h1 class="tenant-title">{{ tenantName }}</h1>
+    <p class="login-subtitle">Multi-Tenant RBAC Application</p>
+
+    <!-- Error Message -->
+    <div *ngIf="errorMessage" class="error-message">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Enter username"
+          [class.error]="username?.invalid && username?.touched"
+          (keydown)="keydown($event)"
+        />
+        <span *ngIf="username?.invalid && username?.touched" class="form-error">
+          Username is required
+        </span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter password"
+          [class.error]="password?.invalid && password?.touched"
+          (keydown)="keydown($event)"
+        />
+        <span *ngIf="password?.invalid && password?.touched" class="form-error">
+          Password is required
+        </span>
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="isLoading"
+        [style.backgroundColor]="'var(--primary-color)'"
+      >
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading">Signing in...</span>
+      </button>
+    </form>
+
+    <!-- Mock Credentials Info -->
+    <div class="credentials-section">
+      <p class="section-title">Demo Credentials</p>
+      <div class="credentials-grid">
+        <button
+          *ngFor="let cred of mockCredentials"
+          type="button"
+          class="credential-button"
+          (click)="useDemoCredentials(cred)"
+          [style.borderColor]="'var(--primary-color)'"
+        >
+          <strong>{{ cred.username }}</strong>
+          <span class="role-badge" [ngClass]="cred.role.toLowerCase()">{{ cred.role }}</span>
+          <small>{{ cred.tenant }}</small>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

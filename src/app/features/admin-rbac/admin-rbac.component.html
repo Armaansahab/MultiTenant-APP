@@ -1,0 +1,62 @@
+<div class="admin-container">
+  <!-- Header -->
+  <header class="admin-header" [style.backgroundColor]="'var(--secondary-color)'">
+    <div class="header-content">
+      <div>
+        <h1>Admin Panel</h1>
+        <p class="header-subtitle">Exclusive admin access only</p>
+      </div>
+      <div class="user-section" *ngIf="currentUser$ | async as user">
+        <span class="user-info">{{ user.username }} - {{ user.role }}</span>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Stats Grid -->
+    <section class="stats-section">
+      <h2>Admin Dashboard Stats</h2>
+      <div class="stats-grid">
+        <div *ngFor="let stat of adminStats" class="stat-card">
+          <div class="stat-icon" [style.backgroundColor]="stat.color + '20'">
+            <span>{{ stat.icon }}</span>
+          </div>
+          <div class="stat-content">
+            <p class="stat-label">{{ stat.label }}</p>
+            <p class="stat-value" [style.color]="stat.color">{{ stat.value }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Tasks -->
+    <section class="tasks-section">
+      <h2>Admin Responsibilities</h2>
+      <div class="tasks-container">
+        <ul class="tasks-list">
+          <li *ngFor="let task of adminTasks" class="task-item">
+            <span class="task-icon">✓</span>
+            <span>{{ task }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Important Notice -->
+    <section class="notice-section">
+      <h2>Access Control Information</h2>
+      <div class="notice">
+        <strong>This page is admin-only!</strong>
+        <p>Only users with the Admin role can access this page. Other users will be redirected to the dashboard.</p>
+        <p>Try logging in with a different user role to see the access control in action.</p>
+      </div>
+    </section>
+
+    <!-- Back to Dashboard -->
+    <div class="action-section">
+      <button class="btn-back" (click)="goToDashboard()">← Back to Dashboard</button>
+    </div>
+  </main>
+</div>

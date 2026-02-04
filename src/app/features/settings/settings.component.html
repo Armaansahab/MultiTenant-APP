@@ -1,0 +1,99 @@
+<div class="settings-container">
+  <h2>Settings</h2>
+
+  <div class="tabs">
+    <button
+      *ngFor="let tab of ['general', 'security', 'backup']"
+      (click)="currentTab = tab"
+      [class.active]="currentTab === tab"
+      class="tab-button"
+    >
+      {{ tab | titlecase }}
+    </button>
+  </div>
+
+  <div class="settings-content">
+    <!-- General Settings -->
+    <div *ngIf="currentTab === 'general'" class="tab-content">
+      <h3>General Settings</h3>
+      
+      <div class="setting-item">
+        <label>Maintenance Mode</label>
+        <input type="checkbox" [(ngModel)]="appSettings.maintenanceMode" />
+        <p class="help-text">Enable this to put the application in maintenance mode.</p>
+      </div>
+
+      <div class="setting-item">
+        <label>Maximum Users</label>
+        <input type="number" [(ngModel)]="appSettings.maxUsers" min="1" />
+        <p class="help-text">Maximum number of users allowed in your tenant.</p>
+      </div>
+
+      <div class="setting-item">
+        <label>Session Timeout (seconds)</label>
+        <input type="number" [(ngModel)]="appSettings.sessionTimeout" min="300" />
+        <p class="help-text">User session will expire after this duration of inactivity.</p>
+      </div>
+
+      <div *ngIf="currentTenant$ | async as tenant" class="tenant-info-box">
+        <h4>Current Tenant Information</h4>
+        <p><strong>Name:</strong> {{ tenant.name }}</p>
+        <p><strong>Plan:</strong> {{ tenant.planType | titlecase }}</p>
+        <p><strong>Status:</strong> {{ tenant.status | titlecase }}</p>
+      </div>
+    </div>
+
+    <!-- Security Settings -->
+    <div *ngIf="currentTab === 'security'" class="tab-content">
+      <h3>Security Settings</h3>
+      
+      <div class="setting-item">
+        <label>Enable Two-Factor Authentication</label>
+        <input type="checkbox" [(ngModel)]="appSettings.enableTwoFactor" />
+        <p class="help-text">Require two-factor authentication for all users.</p>
+      </div>
+
+      <div class="setting-item security-notice">
+        <h4>Security Tips</h4>
+        <ul>
+          <li>Regularly update your password</li>
+          <li>Enable two-factor authentication for enhanced security</li>
+          <li>Review active sessions regularly</li>
+          <li>Monitor access logs for suspicious activities</li>
+          <li>Keep your API keys secure and rotate them periodically</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Backup Settings -->
+    <div *ngIf="currentTab === 'backup'" class="tab-content">
+      <h3>Backup & Data Settings</h3>
+      
+      <div class="setting-item">
+        <label>Backup Frequency</label>
+        <select [(ngModel)]="appSettings.backupFrequency">
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+        </select>
+        <p class="help-text">How often your data will be backed up automatically.</p>
+      </div>
+
+      <div class="backup-actions">
+        <h4>Data Management</h4>
+        <button (click)="exportData()" class="btn btn-info">Export Data</button>
+        <button (click)="importData()" class="btn btn-warning">Import Data</button>
+      </div>
+
+      <div class="backup-schedule">
+        <h4>Backup Schedule</h4>
+        <p>Last backup: 2024-02-03 14:30 UTC</p>
+        <p>Next backup: 2024-02-04 14:30 UTC</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-footer">
+    <button (click)="saveSettings()" class="btn btn-primary btn-lg">Save Settings</button>
+  </div>
+</div>

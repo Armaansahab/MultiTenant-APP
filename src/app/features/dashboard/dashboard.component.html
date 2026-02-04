@@ -1,0 +1,38 @@
+<div class="dashboard-container">
+  <h2>Dashboard</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Tenants</h3>
+      <p class="stat-value">{{ stats.totalTenants }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Active Users</h3>
+      <p class="stat-value">{{ stats.activeUsers }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Inactive Tenants</h3>
+      <p class="stat-value">{{ stats.inactiveTenants }}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Current Tenant</h3>
+    <div *ngIf="currentTenant$ | async as tenant" class="tenant-info">
+      <p><strong>Name:</strong> {{ tenant.name }}</p>
+      <p><strong>Domain:</strong> {{ tenant.domain }}</p>
+      <p><strong>Status:</strong> <span [ngClass]="'status-' + tenant.status">{{ tenant.status }}</span></p>
+      <p><strong>Plan:</strong> {{ tenant.planType }}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Recent Users</h3>
+    <ul class="user-list">
+      <li *ngFor="let user of users$ | async">
+        <span>{{ user.firstName }} {{ user.lastName }}</span>
+        <span class="role" [ngClass]="'role-' + user.role">{{ user.role }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

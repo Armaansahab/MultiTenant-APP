@@ -1,0 +1,7 @@
+<app-sidenav-layout *ngIf="(layoutType$ | async) === 'sidenav'">
+  <router-outlet></router-outlet>
+</app-sidenav-layout>
+
+<app-topnav-layout *ngIf="(layoutType$ | async) === 'topnav'">
+  <router-outlet></router-outlet>
+</app-topnav-layout>

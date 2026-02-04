@@ -1,0 +1,46 @@
+<div class="topnav-layout">
+  <!-- Top Navigation -->
+  <header class="navbar" [style.backgroundColor]="'var(--primary-color)'">
+    <div class="navbar-container">
+      <div class="navbar-brand" *ngIf="tenantConfig$ | async as tenant">
+        <img [src]="tenant.logo" [alt]="tenant.name" class="logo">
+        <h1>{{ tenant.logoText }}</h1>
+      </div>
+
+      <nav class="navbar-nav">
+        <a
+          *ngFor="let item of navItems"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          class="nav-item"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      </nav>
+
+      <div class="navbar-user" *ngIf="currentUser$ | async as user">
+        <button class="user-menu-btn" (click)="toggleUserMenu()">
+          <div class="user-avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+          <span class="user-name">{{ user.username }}</span>
+          <span class="dropdown-icon">▼</span>
+        </button>
+
+        <div class="user-dropdown" *ngIf="isUserMenuOpen">
+          <div class="dropdown-header">
+            <strong>{{ user.username }}</strong>
+            <small>{{ user.role }}</small>
+          </div>
+          <button class="dropdown-item logout" (click)="logout()">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <ng-content></ng-content>
+  </main>
+</div>

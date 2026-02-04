@@ -1,0 +1,36 @@
+{
+  "tenants": [
+    {
+      "id": "tenant1",
+      "name": "Tenant 1",
+      "subdomain": "tenant1",
+      "logo": "assets/logos/tenant1-logo.svg",
+      "logoText": "Tenant 1",
+      "layout": "sidenav",
+      "theme": {
+        "primary": "#1976d2",
+        "secondary": "#ff4081",
+        "accent": "#00bcd4",
+        "background": "#f5f5f5",
+        "textColor": "#333333"
+      },
+      "description": "Enterprise Solution with Sidenav Layout"
+    },
+    {
+      "id": "tenant2",
+      "name": "Tenant 2",
+      "subdomain": "tenant2",
+      "logo": "assets/logos/tenant2-logo.svg",
+      "logoText": "Tenant 2",
+      "layout": "topnav",
+      "theme": {
+        "primary": "#388e3c",
+        "secondary": "#e91e63",
+        "accent": "#9c27b0",
+        "background": "#fafafa",
+        "textColor": "#212121"
+      },
+      "description": "Business Platform with Top Navigation"
+    }
+  ]
+}
